@@ -1,0 +1,198 @@
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap');
+
+:root {
+  --root-bg: #050506;
+  --panel-bg: rgba(6, 11, 25, 0.85);
+  --primary: #00f5ff;
+  /* Neon Cyan */
+  --secondary: #0070ff;
+  --accent: #ff0055;
+  /* Glitch Red */
+  --success: #00ff9f;
+  /* Terminal Green */
+  --warning: #ffcc00;
+  --text-primary: #e0e0e0;
+  --text-secondary: #5e7a9e;
+  --border-color: rgba(0, 245, 255, 0.2);
+  --grid-line: rgba(0, 245, 255, 0.05);
+
+  --font-display: 'Chakra Petch', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --shadow-glow: 0 0 20px rgba(0, 245, 255, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--root-bg);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  overflow: hidden;
+  height: 100vh;
+}
+
+/* The "Vibe-Code" Background Grid */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 40px 40px;
+  z-index: -1;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--secondary);
+  border-radius: 3px;
+}
+
+/* HUD UTILITIES */
+.hud-panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--border-color);
+  position: relative;
+  backdrop-filter: blur(5px);
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Corner Accents */
+.hud-panel::before,
+.hud-panel::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--primary);
+  transition: all 0.3s ease;
+}
+
+.hud-panel::before {
+  top: -1px;
+  left: -1px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.hud-panel::after {
+  bottom: -1px;
+  right: -1px;
+  border-left: none;
+  border-top: none;
+}
+
+.hud-panel:hover::before,
+.hud-panel:hover::after {
+  width: 20px;
+  height: 20px;
+  box-shadow: 0 0 10px var(--primary);
+}
+
+.hud-title {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--primary);
+  padding: 8px 12px;
+  background: linear-gradient(90deg, rgba(0, 240, 255, 0.1) 0%, transparent 100%);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.text-glow {
+  text-shadow: 0 0 8px var(--primary);
+}
+
+.text-danger {
+  color: var(--accent);
+  text-shadow: 0 0 8px var(--accent);
+}
+
+.text-mono {
+  font-family: var(--font-mono);
+}
+
+/* ANIMATIONS */
+@keyframes scan {
+  0% {
+    top: 0%;
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+.scan-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent 95%, rgba(0, 240, 255, 0.1) 100%);
+  animation: scan 8s linear infinite;
+  z-index: 9999;
+}
+
+/* Glitch Effect */
+.glitch-text {
+  position: relative;
+  animation: glitch 1s infinite;
+  /* Softened monochromatic glitch */
+  color: var(--accent);
+  text-shadow: 2px 0 rgba(255, 0, 85, 0.5), -2px 0 rgba(100, 0, 0, 0.5);
+}
+
+@keyframes glitch {
+  0% {
+    transform: translate(0)
+  }
+
+  20% {
+    transform: translate(-2px, 2px)
+  }
+
+  40% {
+    transform: translate(-2px, -2px)
+  }
+
+  60% {
+    transform: translate(2px, 2px)
+  }
+
+  80% {
+    transform: translate(2px, -2px)
+  }
+
+  100% {
+    transform: translate(0)
+  }
+}
