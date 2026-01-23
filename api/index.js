@@ -1,7 +1,7 @@
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
-const { runFeinAgent, getBalance, confirmTransaction, processGatewayIntent } = require('./agent');
+const { runFeinAgent, getBalance, confirmTransaction, processGatewayIntent } = require('../agent'); // UPDATED IMPORT
 
 const app = express();
 app.use(cors());
@@ -66,7 +66,7 @@ app.post('/api/gateway/intent', async (req, res) => {
 // Panic Button Endpoint
 app.post('/api/freeze', (req, res) => {
     const { frozen } = req.body; // Expects true/false
-    const { toggleFreeze } = require('./agent');
+    const { toggleFreeze } = require('../agent'); // UPDATED IMPORT
     const newState = toggleFreeze(frozen);
     console.log(`[ADMIN] Treasury Frozen State: ${newState}`);
     res.json({ success: true, frozen: newState });
@@ -81,6 +81,7 @@ app.post('/api/agent/confirm', (req, res) => {
 });
 
 const PORT = process.env.PORT || 3001; // Allow environment variable for PORT
+
 // Static file serving is handled by Vercel natively.
 // API Only mode.
 
