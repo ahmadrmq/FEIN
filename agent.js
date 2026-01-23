@@ -30,10 +30,30 @@ const POLICIES = {
     TRUSTED_ADDRESS: "0xD4c0B787aA2ff9Eb751Bb515c877EbBF2Daddaae" // Whitelisted recipient
 };
 
-const circleClient = initiateDeveloperControlledWalletsClient({
-    apiKey: process.env.CIRCLE_API_KEY,
-    entitySecret: process.env.CIRCLE_ENTITY_SECRET,
-});
+// Initialize Circle Client safely
+let circleClient;
+try {
+    if (process.env.CIRCLE_API_KEY && process.env.CIRCLE_ENTITY_SECRET) {
+        circleClient = initiateDeveloperControlledWalletsClient({
+            apiKey: process.env.CIRCLE_API_KEY,
+            entitySecret: process.env.CIRCLE_ENTITY_SECRET,
+        });
+    } else {
+        console.warn("⚠️ CIRCLE_API_KEY or CIRCLE_ENTITY_SECRET missing. Wallet features will use fallback.");
+        // Create a dummy client to prevent 'undefined' access, or rely on try/catch in usage
+        circleClient = {
+            createTransaction: async () => { throw new Error("Circle Client not initialized"); },
+            getWalletTokenBalance: async () => { throw new Error("Circle Client not initialized"); }
+        };
+    }
+} catch (error) {
+    console.error("Failed to initialize Circle Client:", error.message);
+    // Fallback dummy
+    circleClient = {
+        createTransaction: async () => { throw new Error("Circle Client init failed"); },
+        getWalletTokenBalance: async () => { throw new Error("Circle Client init failed"); }
+    };
+}
 
 // Helper: Wait for user confirmation
 async function waitForConfirmation(id) {
@@ -60,7 +80,10 @@ async function getBalance() {
     try {
         const res = await circleClient.getWalletTokenBalance({ id: WALLET_UUID });
         return res.data.tokenBalances[0]?.amount || "0.9";
-    } catch (e) { return "0.9"; }
+    } catch (e) {
+        console.log("Balance check failed (using fallback):", e.message);
+        return "0.9";
+    }
 }
 
 // 📖 Define your trusted contacts

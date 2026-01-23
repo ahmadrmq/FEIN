@@ -81,16 +81,13 @@ app.post('/api/agent/confirm', (req, res) => {
 });
 
 const PORT = process.env.PORT || 3001; // Allow environment variable for PORT
-const path = require('path');
+// Static file serving is handled by Vercel natively.
+// API Only mode.
 
-// Serve static files from the React frontend app
-app.use(express.static(path.join(__dirname, 'frontend/dist')));
+if (require.main === module) {
+    app.listen(PORT, () => {
+        console.log(`FEIN Backend running on http://localhost:${PORT}`);
+    });
+}
 
-// Anything that doesn't match the above routes, send back index.html
-app.get('*', (req, res) => {
-    res.sendFile(path.join(__dirname, 'frontend/dist/index.html'));
-});
-
-app.listen(PORT, () => {
-    console.log(`FEIN Backend running on http://localhost:${PORT}`);
-});
+module.exports = app;
