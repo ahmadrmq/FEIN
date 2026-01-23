@@ -1,7 +1,6 @@
 {
   "name": "fein-agent",
   "version": "1.0.0",
-  "main": "api/index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "build": "cd frontend && npm install && npm run build",
